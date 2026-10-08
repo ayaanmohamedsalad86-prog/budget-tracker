@@ -1,43 +1,37 @@
-# Personal Budget & Expense Tracker
+# SpendWise Dashboard Shell
 
-A budget tracker website built with HTML and CSS. It will gain real functionality with JavaScript in later weeks.
+The foundation of my Personal Budget & Expense Tracker capstone, rebuilt as a modern dashboard layout using CSS Grid and Flexbox. This week is static layout only; no functionality yet.
 
 ## Files
 
-- `index.html` - page structure (unchanged in Week 3)
-- `style.css` - all styling
-- `logo.svg` - the logo image
+- `index.html` - dashboard structure
+- `style.css` - all styling, theme and responsive rules
 - `README.md` - this file
 
-## Week 3: Visual Identity (CSS only)
+## What I built
 
-### Color palette
-A small, consistent palette defined as CSS variables in `:root`:
-- Deep navy (`#1e3a5f`) for headings and the table header
-- Teal (`#2a9d8f`) for buttons, card accents and focus states
-- Light blue-gray (`#eef3f8`) for the page background
-- White cards with soft borders for content
+- **Sidebar / navigation menu**: the SpendWise brand and five nav links (Dashboard, Expenses, Budgets, Reports, Settings). Links are arranged with Flexbox.
+- **Header**: page title and subtitle on the left, a user avatar on the right, arranged with Flexbox (`justify-content: space-between`).
+- **Six category cards**: Food, Transport, Rent, Entertainment, Savings and Utilities, each showing a realistic static amount and budget usage. Each card uses Flexbox for its internal layout.
 
-The palette is applied to the page background, headings, buttons, table header, table rows and form focus states.
+## CSS Grid and Flexbox
 
-### Typography
-Google Fonts are loaded with `@import` in `style.css`:
-- **Poppins** for the main headings, section headings, table headers and buttons
-- **Inter** for body text, labels, form inputs and table content
+- **Grid** is used for the overall page layout (`grid-template-areas` with sidebar, header and main) and for the card grid (`repeat(auto-fit, minmax(220px, 1fr))`).
+- **Flexbox** is used inside the header, the sidebar items and each dashboard card.
+- No absolute positioning is used for the layout.
 
-This gives a clear hierarchy: bold headings, clean readable body text.
+## Theme with CSS custom properties
 
-### Table and form styling
-- Table: padding in every cell, borders with `border-collapse`, a navy header row, alternating row colors with `tbody tr:nth-child(even)`, and a hover highlight
-- Form: padded inputs and dropdown with borders and rounded corners, a teal focus ring, and a full-width teal button with a hover state and pointer cursor
+The palette is defined in `:root` with variables for brand color, accent color, surface/background color, primary text color and secondary text color (plus border and shadow variables). They are used throughout the stylesheet.
 
-### CSS Box Model
-- **Margin** separates each card from the next
-- **Padding** creates space inside the cards, table cells and inputs
-- **Border** defines the cards, with a thick colored top border as an accent
-- **Border-radius** gives rounded corners to cards, inputs and buttons
+## Responsive design
 
-The page heading, the Add Expense form and the Expense Table are each displayed as a separate card.
+A media query below 768px collapses the layout into a single column: the header, then the navigation, then the cards. I verified it with the browser DevTools Device Toolbar (Ctrl+Shift+M).
 
-### Advanced selectors still used
-Descendant (`#expense-list td`), direct child (`.expense-form > input`), negation (`input:not([type="date"])`), position (`tbody tr:nth-child(even)`) and focus (`input:focus`).
+## Card micro-interactions
+
+Cards lift slightly and gain a larger shadow on hover and on keyboard focus (cards have `tabindex="0"`). The transition uses `transform` and `box-shadow` and lasts 200ms, which is under the 250ms limit.
+
+## Stretch goal: dark theme
+
+A `@media (prefers-color-scheme: dark)` block overrides only the `:root` CSS variables, so the whole interface switches to a dark palette with no other changes.

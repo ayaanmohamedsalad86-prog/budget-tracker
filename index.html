@@ -3,112 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Budget Tracker</title>
+  <title>SpendWise Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <img src="logo.svg" alt="Budget Tracker logo" width="60">
-    <h1 id="main-title">My Budget Tracker</h1>
-    <p class="tagline">Track your income and expenses in one place.</p>
-  </header>
+  <div class="app">
 
-  <main>
+    <!-- Sidebar / Navigation -->
+    <aside class="sidebar">
+      <div class="brand">💰 SpendWise</div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#"><span>📊</span> Dashboard</a></li>
+          <li><a class="nav-link" href="#"><span>🧾</span> Expenses</a></li>
+          <li><a class="nav-link" href="#"><span>🎯</span> Budgets</a></li>
+          <li><a class="nav-link" href="#"><span>📈</span> Reports</a></li>
+          <li><a class="nav-link" href="#"><span>⚙️</span> Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
 
-    <!-- Interactive element: collapsible help -->
-    <details class="card" id="help">
-      <summary>How to use this tracker</summary>
-      <p>Type the name of your expense, enter the amount, choose a category and pick the date.
-         Then click "Add Expense". Your expenses will appear in the table below.</p>
-    </details>
+    <!-- Header -->
+    <header class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Spending overview for November 2026</p>
+      </div>
+      <div class="user">
+        <span class="avatar">AM</span>
+        <span class="user-name">Welcome back</span>
+      </div>
+    </header>
 
-    <!-- Upgraded Add Expense form -->
-    <section id="add-expense" class="card">
-      <h2>Add Expense</h2>
+    <!-- Main content: category cards -->
+    <main class="content">
+      <section class="cards" aria-label="Spending by category">
 
-      <form class="expense-form">
-        <label for="expense-name">Expense name</label>
-        <input type="text" id="expense-name" name="expense-name" placeholder="e.g. Groceries">
+        <article class="card" tabindex="0">
+          <div class="card-top">
+            <h2>Food</h2>
+            <span class="card-icon">🍔</span>
+          </div>
+          <p class="card-amount">$420.00</p>
+          <p class="card-meta">of $500 budget · 84% used</p>
+        </article>
 
-        <label for="expense-amount">Amount</label>
-        <input type="number" id="expense-amount" name="expense-amount" placeholder="e.g. 25.50">
+        <article class="card" tabindex="0">
+          <div class="card-top">
+            <h2>Transport</h2>
+            <span class="card-icon">🚌</span>
+          </div>
+          <p class="card-amount">$135.50</p>
+          <p class="card-meta">of $200 budget · 68% used</p>
+        </article>
 
-        <label for="expense-category">Category</label>
-        <select id="expense-category" name="expense-category">
-          <option value="food">Food</option>
-          <option value="transport">Transport</option>
-          <option value="rent">Rent</option>
-          <option value="entertainment">Entertainment</option>
-          <option value="other">Other</option>
-        </select>
+        <article class="card" tabindex="0">
+          <div class="card-top">
+            <h2>Rent</h2>
+            <span class="card-icon">🏠</span>
+          </div>
+          <p class="card-amount">$800.00</p>
+          <p class="card-meta">of $800 budget · 100% used</p>
+        </article>
 
-        <label for="expense-date">Date</label>
-        <input type="date" id="expense-date" name="expense-date">
+        <article class="card" tabindex="0">
+          <div class="card-top">
+            <h2>Entertainment</h2>
+            <span class="card-icon">🎬</span>
+          </div>
+          <p class="card-amount">$96.00</p>
+          <p class="card-meta">of $150 budget · 64% used</p>
+        </article>
 
-        <button type="button" id="add-expense-btn">Add Expense</button>
-      </form>
-    </section>
+        <article class="card" tabindex="0">
+          <div class="card-top">
+            <h2>Savings</h2>
+            <span class="card-icon">🏦</span>
+          </div>
+          <p class="card-amount">$350.00</p>
+          <p class="card-meta">of $400 goal · 88% reached</p>
+        </article>
 
-    <!-- Expense table -->
-    <section id="expense-list" class="card">
-      <h2>Your Expenses</h2>
+        <article class="card" tabindex="0">
+          <div class="card-top">
+            <h2>Utilities</h2>
+            <span class="card-icon">💡</span>
+          </div>
+          <p class="card-amount">$118.25</p>
+          <p class="card-meta">of $180 budget · 66% used</p>
+        </article>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Amount</th>
-            <th>Category</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Groceries</td>
-            <td>45.00</td>
-            <td>Food</td>
-            <td>2026-11-20</td>
-          </tr>
-          <tr>
-            <td>Bus fare</td>
-            <td>5.50</td>
-            <td>Transport</td>
-            <td>2026-11-21</td>
-          </tr>
-          <tr>
-            <td>Monthly rent</td>
-            <td>300.00</td>
-            <td>Rent</td>
-            <td>2026-11-01</td>
-          </tr>
-          <tr>
-            <td>Movie ticket</td>
-            <td>12.00</td>
-            <td>Entertainment</td>
-            <td>2026-11-22</td>
-          </tr>
-          <tr>
-            <td>Phone airtime</td>
-            <td>8.00</td>
-            <td>Other</td>
-            <td>2026-11-23</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      </section>
+    </main>
 
-    <!-- Video -->
-    <section id="video-section" class="card">
-      <h2>Budgeting Tip Video</h2>
-      <iframe width="100%" height="315"
-        src="https://www.youtube.com/embed/VIDEO_ID_HERE"
-        title="Budgeting tips video"
-        frameborder="0"
-        allowfullscreen></iframe>
-    </section>
-
-  </main>
+  </div>
 
 </body>
 </html>

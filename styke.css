@@ -1,225 +1,251 @@
 /* ============================================
-   Budget Tracker - Week 3: Visual Identity
+   SpendWise Dashboard Shell - Week 4
+   CSS Grid (page layout) + Flexbox (components)
    ============================================ */
 
-/* ---- Typography: Google Fonts ----
-   Headings: Poppins | Body: Inter */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
-
-/* ---- Color palette (change colors in one place) ---- */
+/* ---- Theme: CSS custom properties ---- */
 :root {
-  --color-primary: #1e3a5f;       /* deep navy: headings, table header */
-  --color-accent: #2a9d8f;        /* teal: buttons, borders, highlights */
-  --color-accent-dark: #21867a;   /* darker teal: button hover */
-  --color-bg: #eef3f8;            /* page background */
-  --color-card: #ffffff;          /* card background */
-  --color-text: #243342;          /* main text */
-  --color-muted: #6b7c8d;         /* secondary text */
-  --color-row-alt: #f1f6fb;       /* alternating table rows */
-  --color-row-hover: #d9efec;     /* table row hover */
-  --color-border: #cfd9e3;        /* borders */
+  --brand-color: #1e3a5f;      /* brand: sidebar */
+  --accent-color: #2a9d8f;     /* accent: highlights, focus */
+  --surface-color: #ffffff;    /* cards and header */
+  --bg-color: #eef3f8;         /* page background */
+  --text-primary: #1b2a3a;     /* primary text */
+  --text-secondary: #6b7c8d;   /* secondary text */
+  --on-brand: #ffffff;         /* text on brand color */
+  --border-color: #d5dee8;
+  --shadow-rest: 0 2px 6px rgba(20, 40, 70, 0.08);
+  --shadow-lift: 0 10px 24px rgba(20, 40, 70, 0.18);
 }
 
-/* ---- Base / reset ---- */
+/* ---- Base ---- */
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   font-family: 'Inter', Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  margin: 0;
+  color: var(--text-primary);
+  background-color: var(--bg-color);
+  line-height: 1.5;
+}
+
+/* ---- GRID: overall page layout ---- */
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main";
+  min-height: 100vh;
+}
+
+.sidebar { grid-area: sidebar; }
+.topbar  { grid-area: header; }
+.content { grid-area: main; }
+
+/* ---- Sidebar (Flexbox for the items) ---- */
+.sidebar {
+  background-color: var(--brand-color);
+  color: var(--on-brand);
   padding: 24px 16px;
 }
 
-/* ---- Headings use Poppins ---- */
-h1, h2, summary {
-  font-family: 'Poppins', Arial, sans-serif;
-  color: var(--color-primary);
-}
-
-h1 {
-  font-size: 2rem;
+.brand {
+  font-size: 1.4rem;
   font-weight: 700;
-  margin: 8px 0;
+  padding: 0 12px 24px;
 }
 
-h2 {
-  font-size: 1.35rem;
-  font-weight: 600;
-  margin: 0 0 16px;
-  padding-bottom: 8px;
-  border-bottom: 3px solid var(--color-accent);
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-/* ---- CARDS (Box Model: margin, padding, border, border-radius) ---- */
-header,
-.card {
-  max-width: 640px;
-  margin: 0 auto 24px;            /* margin separates sections */
-  padding: 24px;                  /* padding creates space inside */
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;            /* soft rounded corners */
-  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
-}
-
-/* Page heading card */
-header {
-  text-align: center;
-  border-top: 6px solid var(--color-accent);
-}
-
-header img {
-  display: block;
-  margin: 0 auto 8px;
-}
-
-#main-title {
-  color: var(--color-primary);
-  text-align: center;
-}
-
-.tagline {
-  color: var(--color-muted);
-  text-align: center;
-  margin: 0;
-}
-
-/* Section accents (ID selectors) */
-#add-expense {
-  border-top: 6px solid var(--color-accent);
-}
-
-#expense-list {
-  border-top: 6px solid var(--color-primary);
-}
-
-#help {
-  border-left: 6px solid var(--color-accent);
-}
-
-#video-section {
-  border-top: 6px solid var(--color-accent);
-}
-
-/* ---- Details / summary ---- */
-summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-
-#help p {
-  margin: 12px 0 0;
-  color: var(--color-muted);
-}
-
-/* ---- FORM STYLING ---- */
-label {
-  display: block;
-  margin-top: 16px;
-  margin-bottom: 4px;
-  font-family: 'Inter', Arial, sans-serif;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--color-primary);
-}
-
-input,
-select {
-  display: block;
-  width: 100%;
-  padding: 10px 12px;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 1rem;
-  color: var(--color-text);
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  color: var(--on-brand);
+  text-decoration: none;
   border-radius: 8px;
+  opacity: 0.85;
+  transition: background-color 200ms ease, opacity 200ms ease;
 }
 
-/* Advanced selector: negation pseudo-class */
-input:not([type="date"]) {
-  border: 1px solid var(--color-border);
-}
-
-/* Advanced selector: direct child selector */
-.expense-form > input {
-  background-color: #fbfdff;
-}
-
-/* Advanced selector: focus state */
-input:focus,
-select:focus {
+.nav-link:hover,
+.nav-link:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  opacity: 1;
   outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.25);
 }
 
-/* ---- BUTTON ---- */
-button {
-  display: block;
-  width: 100%;
-  margin-top: 24px;
-  padding: 12px 20px;
-  font-family: 'Poppins', Arial, sans-serif;
-  font-size: 1rem;
+.nav-link.active {
+  background-color: var(--accent-color);
+  opacity: 1;
+}
+
+/* ---- Header (Flexbox) ---- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background-color: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.topbar h1 {
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  color: var(--on-brand);
   font-weight: 600;
-  color: #ffffff;
-  background-color: var(--color-accent);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
 }
 
-button:hover {
-  background-color: var(--color-accent-dark);
+.user-name {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
 
-/* ---- TABLE STYLING ---- */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: 'Inter', Arial, sans-serif;
-  border: 1px solid var(--color-border);
+/* ---- Main content ---- */
+.content {
+  padding: 32px;
 }
 
-th,
-td {
-  padding: 12px 14px;
-  text-align: left;
-  border: 1px solid var(--color-border);
+/* ---- GRID: card layout ---- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
 }
 
-/* Advanced selector: descendant selector */
-#expense-list td {
-  font-size: 0.95rem;
+/* ---- Cards (Flexbox inside) ---- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--accent-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-rest);
+  /* Micro-interaction: 200ms (under 250ms) */
+  transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
-thead th {
-  font-family: 'Poppins', Arial, sans-serif;
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-top h2 {
+  font-size: 1.05rem;
   font-weight: 600;
-  color: #ffffff;
-  background-color: var(--color-primary);
 }
 
-/* Alternating row colors */
-tbody tr:nth-child(even) {
-  background-color: var(--color-row-alt);
+.card-icon {
+  font-size: 1.5rem;
 }
 
-/* Row hover */
-tbody tr:hover {
-  background-color: var(--color-row-hover);
+.card-amount {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--brand-color);
 }
 
-/* ---- Video ---- */
-iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: 8px;
+.card-meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* Hover and keyboard focus states */
+.card:hover,
+.card:focus {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.card:focus {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* ---- RESPONSIVE: single column below 768px ---- */
+@media (max-width: 767px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main";
+  }
+
+  .sidebar {
+    padding: 16px;
+  }
+
+  .brand {
+    padding-bottom: 12px;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .topbar {
+    padding: 16px;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- STRETCH GOAL: dark theme (only :root variables overridden) ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-color: #0f2238;
+    --accent-color: #3ec9b8;
+    --surface-color: #1a2635;
+    --bg-color: #111a26;
+    --text-primary: #e8eef5;
+    --text-secondary: #9fb0c2;
+    --on-brand: #ffffff;
+    --border-color: #2c3b4e;
+    --shadow-rest: 0 2px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lift: 0 10px 24px rgba(0, 0, 0, 0.6);
+  }
 }

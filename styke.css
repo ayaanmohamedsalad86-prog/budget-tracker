@@ -1,0 +1,61 @@
+/* ELEMENT selectors: style every tag of that type */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 20px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  padding: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+/* ID selector: targets the one element with this id */
+#main-title {
+  color: #1b5e20;
+  text-align: center;
+}
+
+/* CLASS selectors: reusable styles */
+.tagline {
+  text-align: center;
+  color: #555;
+}
+
+.card {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* ID selectors make each section look different */
+#add-expense {
+  background-color: #e3f2fd;
+  border: 2px solid #1976d2;
+}
+
+#expense-list {
+  background-color: #fff8e1;
+  border: 2px dashed #f9a825;
+}
+
+.placeholder-text {
+  color: #888;
+  font-style: italic;
+}

@@ -1,4 +1,4 @@
-/* ELEMENT selectors: style every tag of that type */
+/* ===== Week 1 styles ===== */
 body {
   font-family: Arial, sans-serif;
   background-color: #f4f4f4;
@@ -25,13 +25,11 @@ input {
   box-sizing: border-box;
 }
 
-/* ID selector: targets the one element with this id */
 #main-title {
   color: #1b5e20;
   text-align: center;
 }
 
-/* CLASS selectors: reusable styles */
 .tagline {
   text-align: center;
   color: #555;
@@ -44,7 +42,6 @@ input {
   border-radius: 8px;
 }
 
-/* ID selectors make each section look different */
 #add-expense {
   background-color: #e3f2fd;
   border: 2px solid #1976d2;
@@ -55,7 +52,104 @@ input {
   border: 2px dashed #f9a825;
 }
 
-.placeholder-text {
-  color: #888;
-  font-style: italic;
+/* ===== Week 2 styles ===== */
+
+/* Logo centered above heading */
+header img {
+  display: block;
+  margin: 0 auto 10px;
+}
+
+/* Select dropdown */
+select {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  padding: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 8px;
+  text-align: left;
+}
+
+thead th {
+  background-color: #1b5e20;
+  color: white;
+}
+
+/* Alternating row colors (position-based pseudo-class) */
+tbody tr:nth-child(even) {
+  background-color: #f1e7c4;
+}
+
+/* Hover effect on rows */
+tbody tr:hover {
+  background-color: #ffe082;
+}
+
+/* Button */
+button {
+  margin-top: 16px;
+  padding: 10px 20px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0d47a1;
+}
+
+/* details / summary */
+#help {
+  background-color: #e8f5e9;
+  border: 2px solid #43a047;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Video */
+#video-section {
+  background-color: #f3e5f5;
+  border: 2px solid #8e24aa;
+}
+
+/* ===== Advanced selectors ===== */
+
+/* 1. Descendant selector */
+#expense-list td {
+  font-size: 14px;
+}
+
+/* 2. Direct child selector */
+.expense-form > input {
+  background-color: #ffffff;
+}
+
+/* 3. Negation pseudo-class */
+input:not([type="date"]) {
+  border: 1px solid #1976d2;
+}
+
+/* 4. Focus state */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #ff6f00;
+  background-color: #fffde7;
 }

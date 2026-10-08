@@ -8,32 +8,104 @@
 </head>
 <body>
 
-  <!-- Part 1: Page structure -->
   <header>
+    <img src="logo.svg" alt="Budget Tracker logo" width="60">
     <h1 id="main-title">My Budget Tracker</h1>
     <p class="tagline">Track your income and expenses in one place.</p>
   </header>
 
   <main>
 
-    <!-- Part 2: Add Expense section -->
+    <!-- Interactive element: collapsible help -->
+    <details class="card" id="help">
+      <summary>How to use this tracker</summary>
+      <p>Type the name of your expense, enter the amount, choose a category and pick the date.
+         Then click "Add Expense". Your expenses will appear in the table below.</p>
+    </details>
+
+    <!-- Upgraded Add Expense form -->
     <section id="add-expense" class="card">
       <h2>Add Expense</h2>
 
-      <label for="expense-name">Expense name</label>
-      <input type="text" id="expense-name" placeholder="e.g. Groceries">
+      <form class="expense-form">
+        <label for="expense-name">Expense name</label>
+        <input type="text" id="expense-name" name="expense-name" placeholder="e.g. Groceries">
 
-      <label for="expense-amount">Amount</label>
-      <input type="number" id="expense-amount" placeholder="e.g. 25.50">
+        <label for="expense-amount">Amount</label>
+        <input type="number" id="expense-amount" name="expense-amount" placeholder="e.g. 25.50">
 
-      <label for="expense-category">Category</label>
-      <input type="text" id="expense-category" placeholder="e.g. Food">
+        <label for="expense-category">Category</label>
+        <select id="expense-category" name="expense-category">
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="rent">Rent</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="expense-date">Date</label>
+        <input type="date" id="expense-date" name="expense-date">
+
+        <button type="button" id="add-expense-btn">Add Expense</button>
+      </form>
     </section>
 
-    <!-- Part 3: Your Expenses placeholder -->
+    <!-- Expense table -->
     <section id="expense-list" class="card">
       <h2>Your Expenses</h2>
-      <p class="placeholder-text">No expenses yet</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Groceries</td>
+            <td>45.00</td>
+            <td>Food</td>
+            <td>2026-11-20</td>
+          </tr>
+          <tr>
+            <td>Bus fare</td>
+            <td>5.50</td>
+            <td>Transport</td>
+            <td>2026-11-21</td>
+          </tr>
+          <tr>
+            <td>Monthly rent</td>
+            <td>300.00</td>
+            <td>Rent</td>
+            <td>2026-11-01</td>
+          </tr>
+          <tr>
+            <td>Movie ticket</td>
+            <td>12.00</td>
+            <td>Entertainment</td>
+            <td>2026-11-22</td>
+          </tr>
+          <tr>
+            <td>Phone airtime</td>
+            <td>8.00</td>
+            <td>Other</td>
+            <td>2026-11-23</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Video -->
+    <section id="video-section" class="card">
+      <h2>Budgeting Tip Video</h2>
+      <iframe width="100%" height="315"
+        src="https://www.youtube.com/embed/VIDEO_ID_HERE"
+        title="Budgeting tips video"
+        frameborder="0"
+        allowfullscreen></iframe>
     </section>
 
   </main>

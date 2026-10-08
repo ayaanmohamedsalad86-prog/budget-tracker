@@ -1,56 +1,56 @@
 # SpendWise
 
-## What SpendWise does
-
-SpendWise is a personal budgeting dashboard. It started as a static layout built with HTML and CSS (sidebar, header and category cards). This week I added a JavaScript foundation so SpendWise can process budget data: it asks the user for their monthly budget and expenses, calculates how much they have spent and how much is left, and shows the results in the browser console.
+SpendWise is a personal budgeting dashboard. Users set a monthly budget, add and delete expenses, and see spending totals, category cards and budget feedback update instantly on the page.
 
 ## Files
 
-- `index.html` - dashboard structure (now links `script.js`)
-- `style.css` - styling
-- `script.js` - the JavaScript logic
+- `index.html` - page structure
+- `style.css` - styling, responsive layout and dark theme
+- `script.js` - application logic
 - `README.md` - this file
 
-## JavaScript concepts implemented
+## Improvements made this week
 
-- Variables with `const` and `let`
-- Data types: strings (names, currency symbol), numbers (budget and expenses) and booleans (`isOverBudget`)
-- User input with `prompt()`
-- Type conversion with `Number()` and input validation with `isNaN()`
-- Arithmetic calculations
-- Conditional logic (`if / else if / else`)
-- Functions with parameters and return values
-- Output with `console.log()` and `console.warn()`
+- Replaced prompts and console output with forms and buttons on the page
+- Stored all expenses in an array instead of separate variables
+- Category cards, summary numbers and the expense table are generated and updated by JavaScript
+- Added a "Set Budget" form with a live status message
+- Added the ability to add and delete expenses
 
-## How variables are used
+## How conditionals are used
 
-- `const` is used for values that do not change after being set, such as `appName`, `currencySymbol`, `monthlyBudget` and each expense.
-- `let` is used for `userName` because it may be replaced with a default name ("Friend") if the user leaves the prompt empty.
-- Calculated values such as `totalExpenses`, `remainingBalance` and `percentSpent` are stored in variables so they can be reused when displaying results.
+- `getBudgetStatus()` uses `if / else if / else` to choose feedback: no budget set, over budget (red), 90%+ used (warning), 70%+ used (warning), or on track (green)
+- Form validation checks for an empty name or an invalid amount and shows an error message
+- The table shows "No expenses yet" if the array is empty
+- The card text uses a conditional so it says "1 expense" or "2 expenses" correctly
 
-## How user input is collected
+## How arrays are used to store data
 
-The `getNumberInput()` function uses `prompt()` to ask the user for their monthly budget and five expense categories (Food, Transport, Rent, Entertainment, Utilities). `prompt()` always returns text, so the function converts it to a number with `Number()`. If the input is empty, cancelled, not a number, or negative, the function warns in the console and uses 0 instead. The user's name is also collected with a prompt.
+- `expenses` is an array of objects, and each object is one record (`id`, `name`, `amount`, `category`, `date`)
+- `categories` is an array of the six categories and their icons
+- New expenses are added with `push()` and removed with `filter()`
 
-## How calculations are performed
+## How loops process the data
 
-- Total expenses = Food + Transport + Rent + Entertainment + Utilities
-- Remaining balance = monthly budget - total expenses
-- Percent spent = (total expenses / budget) x 100, with a check to avoid dividing by zero
-- Over budget = the remaining balance is below 0
+- `for...of` loops add up the total spending and the total for each category
+- A loop finds the top spending category
+- Loops build one dashboard card per category and one table row per expense
 
-## How functions help organize the code
+## How the DOM is updated
 
-Each task has its own reusable function:
+`renderAll()` redraws the page from the data. It calls `renderStats()` (budget, spent, remaining, top category, status message), `renderCards()` and `renderTable()`. Elements are found with `getElementById`, created with `createElement`, and filled using `textContent` or `innerHTML`. `textContent` is used for anything the user types so it displays safely.
 
-- `getNumberInput()` collects and validates input
-- `calculateTotalExpenses()` adds the expenses
-- `calculateRemainingBalance()` subtracts expenses from the budget
-- `calculatePercentSpent()` works out the percentage of budget used
-- `getBudgetStatus()` returns a message based on the remaining balance
+## How user interactions are handled through events
 
-This keeps the code readable, avoids repetition, and makes each part easy to test and change.
+- `submit` listener on the budget form sets the budget
+- `submit` listener on the expense form validates the input and adds a record
+- `click` listener on the table body handles every Delete button (event delegation)
+- `event.preventDefault()` stops forms from reloading the page
 
-## How to run
+Flow: user action -> event listener -> update the array/variable -> `renderAll()` -> page updates.
 
-Open `index.html` in a browser, answer the prompts, then open the console (F12 > Console) to see the labeled budget summary.
+## Challenges and how I resolved them
+
+- Forms reloaded the page when submitted. I fixed it with `event.preventDefault()`.
+- Delete buttons are created by JavaScript, so I could not attach listeners to them directly. I solved it with event delegation, one listener on the table body that checks which button was clicked.
+- Input from `<input>` fields is text, so I converted it with `Number()` and validated it with `isNaN()`.

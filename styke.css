@@ -1,18 +1,27 @@
 /* ============================================
-   SpendWise Dashboard Shell - Week 4
-   CSS Grid (page layout) + Flexbox (components)
+   SpendWise - Week 7: Interactive Dashboard
    ============================================ */
 
 /* ---- Theme: CSS custom properties ---- */
 :root {
-  --brand-color: #1e3a5f;      /* brand: sidebar */
-  --accent-color: #2a9d8f;     /* accent: highlights, focus */
-  --surface-color: #ffffff;    /* cards and header */
-  --bg-color: #eef3f8;         /* page background */
-  --text-primary: #1b2a3a;     /* primary text */
-  --text-secondary: #6b7c8d;   /* secondary text */
-  --on-brand: #ffffff;         /* text on brand color */
+  --brand-color: #1e3a5f;
+  --accent-color: #2a9d8f;
+  --accent-dark: #21867a;
+  --surface-color: #ffffff;
+  --bg-color: #eef3f8;
+  --text-primary: #1b2a3a;
+  --text-secondary: #6b7c8d;
+  --on-brand: #ffffff;
   --border-color: #d5dee8;
+  --row-alt: #f1f6fb;
+  --row-hover: #d9efec;
+  --success: #2e7d32;
+  --success-bg: #e6f4ea;
+  --warning: #9a5b00;
+  --warning-bg: #fff4e0;
+  --danger: #c62828;
+  --danger-bg: #fdeaea;
+  --neutral-bg: #eaf0f6;
   --shadow-rest: 0 2px 6px rgba(20, 40, 70, 0.08);
   --shadow-lift: 0 10px 24px rgba(20, 40, 70, 0.18);
 }
@@ -31,7 +40,7 @@ body {
   line-height: 1.5;
 }
 
-/* ---- GRID: overall page layout ---- */
+/* ---- GRID: page layout ---- */
 .app {
   display: grid;
   grid-template-columns: 240px 1fr;
@@ -46,7 +55,7 @@ body {
 .topbar  { grid-area: header; }
 .content { grid-area: main; }
 
-/* ---- Sidebar (Flexbox for the items) ---- */
+/* ---- Sidebar ---- */
 .sidebar {
   background-color: var(--brand-color);
   color: var(--on-brand);
@@ -90,7 +99,7 @@ body {
   opacity: 1;
 }
 
-/* ---- Header (Flexbox) ---- */
+/* ---- Header ---- */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -134,17 +143,149 @@ body {
 
 /* ---- Main content ---- */
 .content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   padding: 32px;
 }
 
-/* ---- GRID: card layout ---- */
+/* ---- Panels (budget, form, list) ---- */
+.panel {
+  padding: 24px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--accent-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-rest);
+}
+
+.panel h2 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+/* ---- Forms ---- */
+label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.3);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+button {
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--on-brand);
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+button:hover {
+  background-color: var(--accent-dark);
+}
+
+#expense-form button {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.form-message {
+  min-height: 1.5em;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.form-message.error {
+  color: var(--danger);
+}
+
+.form-message.success {
+  color: var(--success);
+}
+
+/* ---- Stats ---- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  background-color: var(--bg-color);
+  border-radius: 10px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brand-color);
+}
+
+/* ---- Status message (changes with budget status) ---- */
+.status {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.status-neutral { background-color: var(--neutral-bg); color: var(--text-secondary); }
+.status-good    { background-color: var(--success-bg); color: var(--success); }
+.status-warning { background-color: var(--warning-bg); color: var(--warning); }
+.status-danger  { background-color: var(--danger-bg);  color: var(--danger); }
+
+/* ---- GRID: category cards ---- */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 24px;
 }
 
-/* ---- Cards (Flexbox inside) ---- */
 .card {
   display: flex;
   flex-direction: column;
@@ -155,7 +296,6 @@ body {
   border-top: 5px solid var(--accent-color);
   border-radius: 12px;
   box-shadow: var(--shadow-rest);
-  /* Micro-interaction: 200ms (under 250ms) */
   transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
@@ -165,7 +305,7 @@ body {
   align-items: center;
 }
 
-.card-top h2 {
+.card-top h3 {
   font-size: 1.05rem;
   font-weight: 600;
 }
@@ -185,7 +325,6 @@ body {
   font-size: 0.85rem;
 }
 
-/* Hover and keyboard focus states */
 .card:hover,
 .card:focus {
   transform: translateY(-4px);
@@ -195,6 +334,52 @@ body {
 .card:focus {
   outline: 3px solid var(--accent-color);
   outline-offset: 2px;
+}
+
+/* ---- Table ---- */
+#empty-message {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid var(--border-color);
+}
+
+thead th {
+  background-color: var(--brand-color);
+  color: var(--on-brand);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--row-alt);
+}
+
+tbody tr:hover {
+  background-color: var(--row-hover);
+}
+
+.delete-btn {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  background-color: var(--danger);
+}
+
+.delete-btn:hover {
+  background-color: var(--danger);
+  opacity: 0.85;
 }
 
 /* ---- RESPONSIVE: single column below 768px ---- */
@@ -208,43 +393,43 @@ body {
       "main";
   }
 
-  .sidebar {
-    padding: 16px;
-  }
-
-  .brand {
-    padding-bottom: 12px;
-  }
+  .sidebar { padding: 16px; }
+  .brand { padding-bottom: 12px; }
 
   .nav-list {
     flex-direction: row;
     flex-wrap: wrap;
   }
 
-  .topbar {
-    padding: 16px;
-  }
+  .topbar { padding: 16px; }
+  .content { padding: 16px; }
+  .cards { grid-template-columns: 1fr; }
 
-  .content {
-    padding: 16px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .form-row { flex-direction: column; }
 }
 
-/* ---- STRETCH GOAL: dark theme (only :root variables overridden) ---- */
+/* ---- Dark theme (only :root variables overridden) ---- */
 @media (prefers-color-scheme: dark) {
   :root {
     --brand-color: #0f2238;
     --accent-color: #3ec9b8;
+    --accent-dark: #34b3a3;
     --surface-color: #1a2635;
     --bg-color: #111a26;
     --text-primary: #e8eef5;
     --text-secondary: #9fb0c2;
     --on-brand: #ffffff;
     --border-color: #2c3b4e;
+    --row-alt: #1f2e3f;
+    --row-hover: #27455a;
+    --success: #7ee2a0;
+    --success-bg: #17352a;
+    --warning: #ffcc80;
+    --warning-bg: #3d2f12;
+    --danger: #ff8a80;
+    --danger-bg: #3d1c1c;
+    --neutral-bg: #223245;
     --shadow-rest: 0 2px 6px rgba(0, 0, 0, 0.4);
     --shadow-lift: 0 10px 24px rgba(0, 0, 0, 0.6);
   }

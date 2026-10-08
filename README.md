@@ -1,56 +1,48 @@
 # SpendWise
 
-SpendWise is a personal budgeting dashboard. Users set a monthly budget, add and delete expenses, and see spending totals, category cards and budget feedback update instantly on the page.
+## Project Description
 
-## Files
+SpendWise is a personal budgeting dashboard. Users set a monthly budget, add and delete expenses, and see their total spending, remaining balance, category cards and budget feedback update instantly. It was built over several weeks, starting with a static HTML/CSS layout and growing into an interactive JavaScript application.
 
-- `index.html` - page structure
-- `style.css` - styling, responsive layout and dark theme
-- `script.js` - application logic
-- `README.md` - this file
+## Technologies Used
 
-## Improvements made this week
+- HTML5
+- CSS3 (Grid, Flexbox, custom properties, media queries, dark theme)
+- JavaScript (arrays, loops, conditionals, DOM manipulation, events)
+- Git and GitHub
+- Netlify
+- VS Code
+- Google Fonts (Inter)
 
-- Replaced prompts and console output with forms and buttons on the page
-- Stored all expenses in an array instead of separate variables
-- Category cards, summary numbers and the expense table are generated and updated by JavaScript
-- Added a "Set Budget" form with a live status message
-- Added the ability to add and delete expenses
+## GitHub Repository
 
-## How conditionals are used
+https://github.com/ayaanmohamedsalad86-prog/budget-tracker
 
-- `getBudgetStatus()` uses `if / else if / else` to choose feedback: no budget set, over budget (red), 90%+ used (warning), 70%+ used (warning), or on track (green)
-- Form validation checks for an empty name or an invalid amount and shows an error message
-- The table shows "No expenses yet" if the array is empty
-- The card text uses a conditional so it says "1 expense" or "2 expenses" correctly
+## Live Website
 
-## How arrays are used to store data
+**Live Netlify URL:** https://[YOUR-SITE-NAME].netlify.app
 
-- `expenses` is an array of objects, and each object is one record (`id`, `name`, `amount`, `category`, `date`)
-- `categories` is an array of the six categories and their icons
-- New expenses are added with `push()` and removed with `filter()`
+## Deployment Process Summary
 
-## How loops process the data
+1. Checked that `index.html`, `style.css` and `script.js` are in the root of the repository and that all file paths are relative.
+2. Pushed the project to a public GitHub repository.
+3. Signed in to Netlify with GitHub and imported the `budget-tracker` repository, with no build command and the root as the publish directory.
+4. Deployed the site and changed the default subdomain to `[YOUR-SITE-NAME]`.
+5. Tested continuous deployment by changing the dashboard subtitle, committing and pushing to GitHub. Netlify rebuilt the site automatically and the change appeared on the live site.
+6. Tested the live site: styles, scripts, forms, responsive layout and console were all working.
 
-- `for...of` loops add up the total spending and the total for each category
-- A loop finds the top spending category
-- Loops build one dashboard card per category and one table row per expense
+## Challenges Encountered During Deployment
 
-## How the DOM is updated
+[Write what actually happened to you. Examples if they apply:]
+- [Example: The site showed a 404 because index.html was inside a folder. I moved it to the root of the repository.]
+- [Example: Styles did not load because the file name capitalization did not match, and Netlify is case-sensitive.]
+- [Example: My site name was already taken, so I chose another.]
+- [If you had no problems, say that, and describe anything you had to look up or learn.]
 
-`renderAll()` redraws the page from the data. It calls `renderStats()` (budget, spent, remaining, top category, status message), `renderCards()` and `renderTable()`. Elements are found with `getElementById`, created with `createElement`, and filled using `textContent` or `innerHTML`. `textContent` is used for anything the user types so it displays safely.
+## Lessons Learned
 
-## How user interactions are handled through events
-
-- `submit` listener on the budget form sets the budget
-- `submit` listener on the expense form validates the input and adds a record
-- `click` listener on the table body handles every Delete button (event delegation)
-- `event.preventDefault()` stops forms from reloading the page
-
-Flow: user action -> event listener -> update the array/variable -> `renderAll()` -> page updates.
-
-## Challenges and how I resolved them
-
-- Forms reloaded the page when submitted. I fixed it with `event.preventDefault()`.
-- Delete buttons are created by JavaScript, so I could not attach listeners to them directly. I solved it with event delegation, one listener on the table body that checks which button was clicked.
-- Input from `<input>` fields is text, so I converted it with `Number()` and validated it with `isNaN()`.
+- Netlify can deploy straight from GitHub, so every push to `main` updates the live site automatically.
+- Static sites need no build step, so the build command and publish directory can stay empty or use the defaults.
+- File names and paths must match exactly, including capital letters, because the server is case-sensitive.
+- Testing the live site is important, because it can behave differently from the local version.
+- [Add one or two lessons in your own words.]

@@ -1,37 +1,56 @@
-# SpendWise Dashboard Shell
+# SpendWise
 
-The foundation of my Personal Budget & Expense Tracker capstone, rebuilt as a modern dashboard layout using CSS Grid and Flexbox. This week is static layout only; no functionality yet.
+## What SpendWise does
+
+SpendWise is a personal budgeting dashboard. It started as a static layout built with HTML and CSS (sidebar, header and category cards). This week I added a JavaScript foundation so SpendWise can process budget data: it asks the user for their monthly budget and expenses, calculates how much they have spent and how much is left, and shows the results in the browser console.
 
 ## Files
 
-- `index.html` - dashboard structure
-- `style.css` - all styling, theme and responsive rules
+- `index.html` - dashboard structure (now links `script.js`)
+- `style.css` - styling
+- `script.js` - the JavaScript logic
 - `README.md` - this file
 
-## What I built
+## JavaScript concepts implemented
 
-- **Sidebar / navigation menu**: the SpendWise brand and five nav links (Dashboard, Expenses, Budgets, Reports, Settings). Links are arranged with Flexbox.
-- **Header**: page title and subtitle on the left, a user avatar on the right, arranged with Flexbox (`justify-content: space-between`).
-- **Six category cards**: Food, Transport, Rent, Entertainment, Savings and Utilities, each showing a realistic static amount and budget usage. Each card uses Flexbox for its internal layout.
+- Variables with `const` and `let`
+- Data types: strings (names, currency symbol), numbers (budget and expenses) and booleans (`isOverBudget`)
+- User input with `prompt()`
+- Type conversion with `Number()` and input validation with `isNaN()`
+- Arithmetic calculations
+- Conditional logic (`if / else if / else`)
+- Functions with parameters and return values
+- Output with `console.log()` and `console.warn()`
 
-## CSS Grid and Flexbox
+## How variables are used
 
-- **Grid** is used for the overall page layout (`grid-template-areas` with sidebar, header and main) and for the card grid (`repeat(auto-fit, minmax(220px, 1fr))`).
-- **Flexbox** is used inside the header, the sidebar items and each dashboard card.
-- No absolute positioning is used for the layout.
+- `const` is used for values that do not change after being set, such as `appName`, `currencySymbol`, `monthlyBudget` and each expense.
+- `let` is used for `userName` because it may be replaced with a default name ("Friend") if the user leaves the prompt empty.
+- Calculated values such as `totalExpenses`, `remainingBalance` and `percentSpent` are stored in variables so they can be reused when displaying results.
 
-## Theme with CSS custom properties
+## How user input is collected
 
-The palette is defined in `:root` with variables for brand color, accent color, surface/background color, primary text color and secondary text color (plus border and shadow variables). They are used throughout the stylesheet.
+The `getNumberInput()` function uses `prompt()` to ask the user for their monthly budget and five expense categories (Food, Transport, Rent, Entertainment, Utilities). `prompt()` always returns text, so the function converts it to a number with `Number()`. If the input is empty, cancelled, not a number, or negative, the function warns in the console and uses 0 instead. The user's name is also collected with a prompt.
 
-## Responsive design
+## How calculations are performed
 
-A media query below 768px collapses the layout into a single column: the header, then the navigation, then the cards. I verified it with the browser DevTools Device Toolbar (Ctrl+Shift+M).
+- Total expenses = Food + Transport + Rent + Entertainment + Utilities
+- Remaining balance = monthly budget - total expenses
+- Percent spent = (total expenses / budget) x 100, with a check to avoid dividing by zero
+- Over budget = the remaining balance is below 0
 
-## Card micro-interactions
+## How functions help organize the code
 
-Cards lift slightly and gain a larger shadow on hover and on keyboard focus (cards have `tabindex="0"`). The transition uses `transform` and `box-shadow` and lasts 200ms, which is under the 250ms limit.
+Each task has its own reusable function:
 
-## Stretch goal: dark theme
+- `getNumberInput()` collects and validates input
+- `calculateTotalExpenses()` adds the expenses
+- `calculateRemainingBalance()` subtracts expenses from the budget
+- `calculatePercentSpent()` works out the percentage of budget used
+- `getBudgetStatus()` returns a message based on the remaining balance
 
-A `@media (prefers-color-scheme: dark)` block overrides only the `:root` CSS variables, so the whole interface switches to a dark palette with no other changes.
+This keeps the code readable, avoids repetition, and makes each part easy to test and change.
+
+## How to run
+
+Open `index.html` in a browser, answer the prompts, then open the console (F12 > Console) to see the labeled budget summary.

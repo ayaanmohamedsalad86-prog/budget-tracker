@@ -1,26 +1,43 @@
 # Personal Budget & Expense Tracker
 
-A static budget tracker website built with HTML and CSS. It is the foundation of a project that will gain real functionality with JavaScript in later weeks.
+A budget tracker website built with HTML and CSS. It will gain real functionality with JavaScript in later weeks.
 
 ## Files
 
-- `index.html` - the page structure
+- `index.html` - page structure (unchanged in Week 3)
 - `style.css` - all styling
-- `logo.svg` - the logo image shown next to the heading
+- `logo.svg` - the logo image
 - `README.md` - this file
 
-## What I built and what each part does
+## Week 3: Visual Identity (CSS only)
 
-- **Header**: a logo (`<img>` with src, alt and width) and the main heading with a short description.
-- **How to use this tracker**: a collapsible `<details>`/`<summary>` section explaining how to use the form.
-- **Add Expense form**: a `<form>` with inputs for name, amount and date, a `<select>` dropdown for category (Food, Transport, Rent, Entertainment, Other), and an "Add Expense" `<button type="button">`. The button does nothing yet; it will work in Week 7. Every input has an id for use with JavaScript later.
-- **Your Expenses table**: a table using `<thead>`, `<tbody>`, `<tr>`, `<th>` and `<td>` with 5 rows of sample data.
-- **Budgeting Tip Video**: a YouTube video embedded with `<iframe>`.
+### Color palette
+A small, consistent palette defined as CSS variables in `:root`:
+- Deep navy (`#1e3a5f`) for headings and the table header
+- Teal (`#2a9d8f`) for buttons, card accents and focus states
+- Light blue-gray (`#eef3f8`) for the page background
+- White cards with soft borders for content
 
-## CSS techniques used
+The palette is applied to the page background, headings, buttons, table header, table rows and form focus states.
 
-- `border-collapse: collapse`, cell padding and a colored header row on the table
-- Alternating row colors with `tbody tr:nth-child(even)`
-- Row hover effect with `tbody tr:hover`
-- `cursor: pointer` on the button and summary
-- Advanced selectors: descendant (`#expense-list td`), direct child (`.expense-form > input`), negation (`input:not([type="date"])`) and focus (`input:focus`)
+### Typography
+Google Fonts are loaded with `@import` in `style.css`:
+- **Poppins** for the main headings, section headings, table headers and buttons
+- **Inter** for body text, labels, form inputs and table content
+
+This gives a clear hierarchy: bold headings, clean readable body text.
+
+### Table and form styling
+- Table: padding in every cell, borders with `border-collapse`, a navy header row, alternating row colors with `tbody tr:nth-child(even)`, and a hover highlight
+- Form: padded inputs and dropdown with borders and rounded corners, a teal focus ring, and a full-width teal button with a hover state and pointer cursor
+
+### CSS Box Model
+- **Margin** separates each card from the next
+- **Padding** creates space inside the cards, table cells and inputs
+- **Border** defines the cards, with a thick colored top border as an accent
+- **Border-radius** gives rounded corners to cards, inputs and buttons
+
+The page heading, the Add Expense form and the Expense Table are each displayed as a separate card.
+
+### Advanced selectors still used
+Descendant (`#expense-list td`), direct child (`.expense-form > input`), negation (`input:not([type="date"])`), position (`tbody tr:nth-child(even)`) and focus (`input:focus`).

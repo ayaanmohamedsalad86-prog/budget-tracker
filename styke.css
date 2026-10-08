@@ -1,155 +1,225 @@
-/* ===== Week 1 styles ===== */
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f4;
-  margin: 0;
-  padding: 20px;
+/* ============================================
+   Budget Tracker - Week 3: Visual Identity
+   ============================================ */
+
+/* ---- Typography: Google Fonts ----
+   Headings: Poppins | Body: Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+
+/* ---- Color palette (change colors in one place) ---- */
+:root {
+  --color-primary: #1e3a5f;       /* deep navy: headings, table header */
+  --color-accent: #2a9d8f;        /* teal: buttons, borders, highlights */
+  --color-accent-dark: #21867a;   /* darker teal: button hover */
+  --color-bg: #eef3f8;            /* page background */
+  --color-card: #ffffff;          /* card background */
+  --color-text: #243342;          /* main text */
+  --color-muted: #6b7c8d;         /* secondary text */
+  --color-row-alt: #f1f6fb;       /* alternating table rows */
+  --color-row-hover: #d9efec;     /* table row hover */
+  --color-border: #cfd9e3;        /* borders */
 }
 
-h2 {
-  margin-top: 0;
-}
-
-label {
-  display: block;
-  margin-top: 12px;
-  font-weight: bold;
-}
-
-input {
-  display: block;
-  width: 100%;
-  max-width: 300px;
-  padding: 8px;
-  margin-top: 4px;
+/* ---- Base / reset ---- */
+* {
   box-sizing: border-box;
 }
 
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  margin: 0;
+  padding: 24px 16px;
+}
+
+/* ---- Headings use Poppins ---- */
+h1, h2, summary {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: var(--color-primary);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--color-accent);
+}
+
+/* ---- CARDS (Box Model: margin, padding, border, border-radius) ---- */
+header,
+.card {
+  max-width: 640px;
+  margin: 0 auto 24px;            /* margin separates sections */
+  padding: 24px;                  /* padding creates space inside */
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;            /* soft rounded corners */
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+}
+
+/* Page heading card */
+header {
+  text-align: center;
+  border-top: 6px solid var(--color-accent);
+}
+
+header img {
+  display: block;
+  margin: 0 auto 8px;
+}
+
 #main-title {
-  color: #1b5e20;
+  color: var(--color-primary);
   text-align: center;
 }
 
 .tagline {
+  color: var(--color-muted);
   text-align: center;
-  color: #555;
+  margin: 0;
 }
 
-.card {
-  max-width: 500px;
-  margin: 20px auto;
-  padding: 20px;
-  border-radius: 8px;
-}
-
+/* Section accents (ID selectors) */
 #add-expense {
-  background-color: #e3f2fd;
-  border: 2px solid #1976d2;
+  border-top: 6px solid var(--color-accent);
 }
 
 #expense-list {
-  background-color: #fff8e1;
-  border: 2px dashed #f9a825;
+  border-top: 6px solid var(--color-primary);
 }
 
-/* ===== Week 2 styles ===== */
+#help {
+  border-left: 6px solid var(--color-accent);
+}
 
-/* Logo centered above heading */
-header img {
+#video-section {
+  border-top: 6px solid var(--color-accent);
+}
+
+/* ---- Details / summary ---- */
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#help p {
+  margin: 12px 0 0;
+  color: var(--color-muted);
+}
+
+/* ---- FORM STYLING ---- */
+label {
   display: block;
-  margin: 0 auto 10px;
+  margin-top: 16px;
+  margin-bottom: 4px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-primary);
 }
 
-/* Select dropdown */
+input,
 select {
   display: block;
   width: 100%;
-  max-width: 300px;
-  padding: 8px;
-  margin-top: 4px;
-  box-sizing: border-box;
+  padding: 10px 12px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
 }
 
-/* Table styling */
-table {
-  width: 100%;
-  border-collapse: collapse;
+/* Advanced selector: negation pseudo-class */
+input:not([type="date"]) {
+  border: 1px solid var(--color-border);
 }
 
-th, td {
-  border: 1px solid #999;
-  padding: 8px;
-  text-align: left;
+/* Advanced selector: direct child selector */
+.expense-form > input {
+  background-color: #fbfdff;
 }
 
-thead th {
-  background-color: #1b5e20;
-  color: white;
+/* Advanced selector: focus state */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.25);
 }
 
-/* Alternating row colors (position-based pseudo-class) */
-tbody tr:nth-child(even) {
-  background-color: #f1e7c4;
-}
-
-/* Hover effect on rows */
-tbody tr:hover {
-  background-color: #ffe082;
-}
-
-/* Button */
+/* ---- BUTTON ---- */
 button {
-  margin-top: 16px;
-  padding: 10px 20px;
-  background-color: #1976d2;
-  color: white;
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px 20px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-accent);
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
 }
 
 button:hover {
-  background-color: #0d47a1;
+  background-color: var(--color-accent-dark);
 }
 
-/* details / summary */
-#help {
-  background-color: #e8f5e9;
-  border: 2px solid #43a047;
+/* ---- TABLE STYLING ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inter', Arial, sans-serif;
+  border: 1px solid var(--color-border);
 }
 
-summary {
-  cursor: pointer;
-  font-weight: bold;
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid var(--color-border);
 }
 
-/* Video */
-#video-section {
-  background-color: #f3e5f5;
-  border: 2px solid #8e24aa;
-}
-
-/* ===== Advanced selectors ===== */
-
-/* 1. Descendant selector */
+/* Advanced selector: descendant selector */
 #expense-list td {
-  font-size: 14px;
+  font-size: 0.95rem;
 }
 
-/* 2. Direct child selector */
-.expense-form > input {
-  background-color: #ffffff;
+thead th {
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-primary);
 }
 
-/* 3. Negation pseudo-class */
-input:not([type="date"]) {
-  border: 1px solid #1976d2;
+/* Alternating row colors */
+tbody tr:nth-child(even) {
+  background-color: var(--color-row-alt);
 }
 
-/* 4. Focus state */
-input:focus,
-select:focus {
-  outline: none;
-  border-color: #ff6f00;
-  background-color: #fffde7;
+/* Row hover */
+tbody tr:hover {
+  background-color: var(--color-row-hover);
+}
+
+/* ---- Video ---- */
+iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
 }
